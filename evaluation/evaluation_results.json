@@ -1,0 +1,119 @@
+{
+  "evaluation_type": "saved_model_stratified_holdout",
+  "model_artifact": "xgboost_model.json",
+  "dataset_artifact": "academic_risk.csv",
+  "dataset_sha256": "12d03609889261061e0ec34c5e5401329b11689b2f292c343ab7055af42152bd",
+  "dataset_rows": 1500,
+  "test_rows": 300,
+  "test_size": 0.2,
+  "random_state": 42,
+  "stratified": true,
+  "feature_names": [
+    "attendance",
+    "internal_marks",
+    "assignment_completion",
+    "study_hours",
+    "previous_gpa",
+    "class_participation",
+    "missed_deadlines"
+  ],
+  "group_column_excluded_from_model_features": true,
+  "metrics": {
+    "accuracy": 0.6,
+    "precision_weighted": 0.6103995458093819,
+    "recall_weighted": 0.6,
+    "f1_weighted": 0.6022539952426342,
+    "precision_macro": 0.6134650935819578,
+    "recall_macro": 0.5992957958409822,
+    "f1_macro": 0.6033629408230259
+  },
+  "confusion_matrix": [
+    [
+      52,
+      35,
+      7
+    ],
+    [
+      19,
+      60,
+      26
+    ],
+    [
+      6,
+      27,
+      68
+    ]
+  ],
+  "classification_report": {
+    "Low Risk": {
+      "precision": 0.6753246753246753,
+      "recall": 0.5531914893617021,
+      "f1-score": 0.6081871345029239,
+      "support": 94.0
+    },
+    "Moderate Risk": {
+      "precision": 0.4918032786885246,
+      "recall": 0.5714285714285714,
+      "f1-score": 0.5286343612334802,
+      "support": 105.0
+    },
+    "High Risk": {
+      "precision": 0.6732673267326733,
+      "recall": 0.6732673267326733,
+      "f1-score": 0.6732673267326733,
+      "support": 101.0
+    },
+    "macro avg": {
+      "precision": 0.6134650935819578,
+      "recall": 0.5992957958409822,
+      "f1-score": 0.6033629408230259,
+      "support": 300.0
+    },
+    "weighted avg": {
+      "precision": 0.6103995458093819,
+      "recall": 0.6,
+      "f1-score": 0.6022539952426342,
+      "support": 300.0
+    }
+  },
+  "synthetic_group_diagnostics": {
+    "method": "Descriptive per-group metrics on the same stratified synthetic holdout. These are exploratory diagnostics, not a fairness certification or evidence of real-world parity.",
+    "groups": {
+      "group_A": {
+        "n": 153,
+        "accuracy": 0.5816993464052288,
+        "actual_high_risk_rate": 0.3202614379084967,
+        "predicted_high_risk_rate": 0.3464052287581699,
+        "high_risk_recall": 0.7142857142857143,
+        "class_recall": {
+          "Low Risk": 0.43636363636363634,
+          "Moderate Risk": 0.6122448979591837,
+          "High Risk": 0.7142857142857143
+        }
+      },
+      "group_B": {
+        "n": 147,
+        "accuracy": 0.6190476190476191,
+        "actual_high_risk_rate": 0.35374149659863946,
+        "predicted_high_risk_rate": 0.32653061224489793,
+        "high_risk_recall": 0.6346153846153846,
+        "class_recall": {
+          "Low Risk": 0.717948717948718,
+          "Moderate Risk": 0.5357142857142857,
+          "High Risk": 0.6346153846153846
+        }
+      }
+    },
+    "absolute_gaps": {
+      "accuracy": 0.03734827264239027,
+      "predicted_high_risk_rate": 0.019874616513271992,
+      "high_risk_recall": 0.07967032967032972
+    }
+  },
+  "limitations": [
+    "Synthetic data only; results do not estimate real-world performance.",
+    "A single held-out split; no repeated cross-validation or confidence intervals.",
+    "Synthetic group diagnostics are small-sample descriptive comparisons only.",
+    "No independent dataset, calibration study, or causal evaluation was conducted."
+  ]
+}

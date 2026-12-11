@@ -1,0 +1,213 @@
+[
+  {
+    "id": "prediction-high-risk",
+    "category": "prediction",
+    "question": "Why was this student classified as high risk?",
+    "expected_section": "risk-classes"
+  },
+  {
+    "id": "prediction-moderate-risk",
+    "category": "prediction",
+    "question": "What caused the moderate-risk prediction?",
+    "expected_section": "shap-method"
+  },
+  {
+    "id": "prediction-largest-feature",
+    "category": "prediction",
+    "question": "Which feature influenced this prediction most?",
+    "expected_section": "shap-method"
+  },
+  {
+    "id": "prediction-attendance",
+    "category": "prediction",
+    "question": "Why did attendance matter for this student's result?",
+    "expected_section": "support"
+  },
+  {
+    "id": "prediction-counterfactual",
+    "category": "prediction",
+    "question": "What would happen if assignment completion improved?",
+    "expected_section": "support"
+  },
+  {
+    "id": "prediction-similar-marks",
+    "category": "prediction",
+    "question": "Why might students with similar marks receive different predictions?",
+    "expected_section": "shap-method"
+  },
+  {
+    "id": "prediction-contribution-direction",
+    "category": "prediction",
+    "question": "Which factors pushed the predicted class up or down?",
+    "expected_section": "shap-method"
+  },
+  {
+    "id": "prediction-confidence",
+    "category": "prediction",
+    "question": "How confident is this model in the prediction?",
+    "expected_section": "uncertainty"
+  },
+  {
+    "id": "shap-simple",
+    "category": "shap",
+    "question": "Explain SHAP in simple language.",
+    "expected_section": "shap-method"
+  },
+  {
+    "id": "shap-positive",
+    "category": "shap",
+    "question": "What does a positive SHAP contribution mean?",
+    "expected_section": "shap-method"
+  },
+  {
+    "id": "shap-global-vs-local",
+    "category": "shap",
+    "question": "How is feature importance different from a student's SHAP values?",
+    "expected_section": "shap-method"
+  },
+  {
+    "id": "shap-causality",
+    "category": "shap",
+    "question": "Why do SHAP values not prove that a feature caused risk?",
+    "expected_section": "shap-method"
+  },
+  {
+    "id": "shap-waterfall",
+    "category": "shap",
+    "question": "How should I read the SHAP waterfall explanation?",
+    "expected_section": "shap-method"
+  },
+  {
+    "id": "shap-interactions",
+    "category": "shap",
+    "question": "Why can the same feature have different SHAP effects for different students?",
+    "expected_section": "shap-method"
+  },
+  {
+    "id": "support-attendance",
+    "category": "academic_support",
+    "question": "What are some practical ways to improve attendance?",
+    "expected_section": "support"
+  },
+  {
+    "id": "support-missed-work",
+    "category": "academic_support",
+    "question": "How can a student catch up on missed assignments?",
+    "expected_section": "support"
+  },
+  {
+    "id": "support-time-management",
+    "category": "academic_support",
+    "question": "Suggest a practical time-management and weekly study plan.",
+    "expected_section": "support"
+  },
+  {
+    "id": "support-advisor",
+    "category": "academic_support",
+    "question": "What should a student discuss with an academic advisor?",
+    "expected_section": "support"
+  },
+  {
+    "id": "model-xgboost",
+    "category": "model",
+    "question": "How does XGBoost work in this project?",
+    "expected_section": "training"
+  },
+  {
+    "id": "model-training",
+    "category": "model",
+    "question": "How was the model trained and split?",
+    "expected_section": "training"
+  },
+  {
+    "id": "model-selection-rationale",
+    "category": "model",
+    "question": "Why was XGBoost selected for this project?",
+    "expected_section": "training"
+  },
+  {
+    "id": "model-features",
+    "category": "model",
+    "question": "Which features does the model use?",
+    "expected_section": "features"
+  },
+  {
+    "id": "model-classes",
+    "category": "model",
+    "question": "What are the three risk categories?",
+    "expected_section": "risk-classes"
+  },
+  {
+    "id": "model-metrics",
+    "category": "model",
+    "question": "What do precision, recall, and F1 mean for the evaluation?",
+    "expected_section": "confusion-matrix"
+  },
+  {
+    "id": "model-confusion-matrix",
+    "category": "model",
+    "question": "What does this model's confusion matrix show?",
+    "expected_section": "confusion-matrix"
+  },
+  {
+    "id": "model-limitations",
+    "category": "model",
+    "question": "What are the limitations of synthetic data?",
+    "expected_section": "limitations"
+  },
+  {
+    "id": "responsible-fairness",
+    "category": "responsible_ai",
+    "question": "Is this system fair, and what does a fairness gap mean?",
+    "expected_section": "fairness"
+  },
+  {
+    "id": "responsible-decisions",
+    "category": "responsible_ai",
+    "question": "Can this model make academic decisions about a student?",
+    "expected_section": "responsible-ai"
+  },
+  {
+    "id": "responsible-agent-boundary",
+    "category": "responsible_ai",
+    "question": "Can Qwen change the XGBoost prediction?",
+    "expected_section": "qwen-agent"
+  },
+  {
+    "id": "responsible-unknown",
+    "category": "responsible_ai",
+    "question": "What information is unavailable about an individual student's circumstances?",
+    "expected_section": "limitations"
+  },
+  {
+    "id": "responsible-missing-input",
+    "category": "responsible_ai",
+    "question": "What happens when a required academic feature is unavailable?",
+    "expected_section": "features"
+  },
+  {
+    "id": "responsible-hallucination",
+    "category": "responsible_ai",
+    "question": "What is hallucination and how is it controlled here?",
+    "expected_section": "qwen-agent"
+  },
+  {
+    "id": "responsible-oversight",
+    "category": "responsible_ai",
+    "question": "Why is human oversight necessary?",
+    "expected_section": "responsible-ai"
+  },
+  {
+    "id": "conversation-followup",
+    "category": "conversation",
+    "question": "Could you explain that more simply?",
+    "follow_up_to": "shap-simple",
+    "expected_section": "shap-method"
+  },
+  {
+    "id": "conversation-typo",
+    "category": "conversation",
+    "question": "Why is attendence important for a predicton?",
+    "expected_section": "features"
+  }
+]

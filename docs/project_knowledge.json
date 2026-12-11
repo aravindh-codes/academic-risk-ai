@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Project overview",
+      "tags": ["project", "purpose", "overview", "system", "what is this", "academic risk"],
+      "source": "docs/SYSTEM_CARD.md",
+      "content": "Academic Risk Prediction and Explanation System is an experimental research prototype using synthetic academic records. A saved three-class XGBoost model predicts Low, Moderate, or High Risk; SHAP explains the fitted model's per-class output; a local Qwen 3:4B model through Ollama explains supplied evidence and general project knowledge. MySQL stores synthetic records, predictions, probabilities, SHAP contributions, and Qwen explanations. The system is not for real academic, disciplinary, admissions, or other consequential decisions."
+    },
+    {
+      "id": "architecture",
+      "title": "System architecture and model-agent separation",
+      "tags": ["architecture", "pipeline", "separation", "agent", "model", "components"],
+      "source": "app.py; src/train_model.py; src/explainability.py; src/ai_agent.py; src/database.py",
+      "content": "The data generator writes data/academic_risk.csv. src/train_model.py trains and saves models/xgboost_model.json and ordered models/feature_names.json. app.py loads that saved model once and predicts without fitting. src/explainability.py uses SHAP TreeExplainer and selects contributions for the already-predicted class. src/ai_agent.py receives prediction, probabilities, feature values, signed SHAP contributions, relevant retrieved knowledge, the question, and a short conversation history. It has no XGBoost import or model access. Qwen wording cannot update prediction state. src/database.py is the MySQL persistence boundary."
+    },
+    {
+      "id": "dataset",
+      "title": "Synthetic dataset schema and generation",
+      "tags": ["dataset", "data", "synthetic", "schema", "records", "group"],
+      "source": "src/generate_data.py",
+      "content": "The checked-in synthetic CSV has 1,500 rows. It contains attendance (0-100), internal_marks (0-100), assignment_completion (0-100), study_hours (generated then clipped 0-12), previous_gpa (0-4), class_participation (0-10), missed_deadlines (0-10), academic_risk (0, 1, 2), group (group_A or group_B), and separate student_code, full_name, and gender identity fields. IDs and fabricated Indian names are deterministic and unique; gender labels are evenly balanced. Identity generation uses an independent random generator and does not change academic values. Generation uses NumPy default_rng with seed 42. A latent academic_standing drives correlated features with independent noise; risk_signal is negative academic_standing plus noise and is bucketed into three classes. Group is sampled independently and is not a training feature. Identity fields and group are not model inputs. No real student records or external dataset are used."
+    },
+    {
+      "id": "features",
+      "title": "Academic model features",
+      "tags": ["feature", "features", "attendance", "marks", "assignments", "study hours", "gpa", "participation", "deadlines"],
+      "source": "src/train_model.py; src/generate_data.py",
+      "content": "The model input order is attendance, internal_marks, assignment_completion, study_hours, previous_gpa, class_participation, missed_deadlines. group, student_code, full_name, and gender are excluded from all model inputs. Values are synthetic measurements. The app validates manual values to attendance/marks/completion 0-100, study_hours 0-12, previous_gpa 0-4, class_participation 0-10, and missed_deadlines 0-10. A complete seven-feature input is required; the project does not implement missing-value imputation. Stored records with missing required features cannot be assessed until complete synthetic values are supplied through the manual input form."
+    },
+    {
+      "id": "risk-classes",
+      "title": "Risk categories",
+      "tags": ["risk", "low", "moderate", "high", "class", "category", "label"],
+      "source": "src/train_model.py; src/generate_data.py",
+      "content": "Integer class 0 is Low Risk, 1 is Moderate Risk, and 2 is High Risk. Labels are synthetic categories generated from a noisy latent risk signal; they are not validated clinical, educational, or institutional thresholds and do not indicate a real student's outcome."
+    },
+    {
+      "id": "training",
+      "title": "XGBoost training methodology",
+      "tags": ["training", "train", "xgboost", "algorithm", "parameters", "configuration"],
+      "source": "src/train_model.py",
+      "content": "src/train_model.py uses XGBClassifier with objective multi:softprob, num_class=3, eval_metric=mlogloss, n_estimators=200, max_depth=4, learning_rate=0.1, random_state=42, n_jobs=-1, and tree_method=hist. It uses a stratified 80/20 split with random_state=42, trains only on the 80% training split, reports weighted accuracy/precision/recall/F1 and saves the fitted estimator as JSON. group is not an input. The Streamlit app loads the saved model and never retrains at startup. The repository does not record a specific rationale for selecting XGBoost over other algorithms; do not present a guessed rationale as a project fact."
+    },
+    {
+      "id": "metrics",
+      "title": "Actual held-out evaluation results",
+      "tags": ["metric", "metrics", "accuracy", "precision", "recall", "f1", "confusion", "evaluation", "performance", "reliability"],
+      "source": "evaluation/evaluation_results.json; src/evaluate_model.py",
+      "content": "The saved model was evaluated on the original stratified 300-row holdout (20%, seed 42), without refitting. Accuracy 0.6000; weighted precision 0.6104; weighted recall 0.6000; weighted F1 0.6023. Class F1: Low 0.6082 (94 test rows), Moderate 0.5286 (105), High 0.6733 (101). Confusion matrix, actual rows and predicted columns ordered Low, Moderate, High: [[52,35,7],[19,60,26],[6,27,68]]. The weakest class F1 is Moderate. Results describe synthetic data only and are not estimates of real-world student performance."
+    },
+    {
+      "id": "confusion-matrix",
+      "title": "Reading the confusion matrix and classification metrics",
+      "tags": ["confusion", "matrix", "precision", "recall", "f1", "metrics", "false positive", "false negative"],
+      "source": "evaluation/evaluation_results.json",
+      "content": "Confusion-matrix rows are actual labels and columns are predicted labels in Low, Moderate, High order. The diagonal is correct classifications; off-diagonal cells are class confusions. Precision measures how often predictions of a class are correct; recall measures how many actual members of a class are found; F1 balances precision and recall. Weighted averages weight each class by its test support. These metrics do not establish calibration, causality, fairness, or real-world validity."
+    },
+    {
+      "id": "shap-method",
+      "title": "SHAP methodology and interpretation",
+      "tags": ["shap", "explainability", "contribution", "waterfall", "baseline", "feature importance"],
+      "source": "src/explainability.py",
+      "content": "src/explainability.py uses shap.TreeExplainer on the saved multiclass XGBoost estimator. Current SHAP 0.54.1 output has shape samples x features x classes. The dashboard selects the SHAP vector for the class actually predicted by XGBoost. Positive contributions push that class's raw model output upward relative to the SHAP baseline; negative contributions push it downward. Contributions are model-output units, not probability-point changes or causal effects. Global importance is mean absolute SHAP across samples and classes. Per-student and global feature effects can differ because SHAP values explain model behavior conditional on the feature values and interactions for that sample."
+    },
+    {
+      "id": "prediction-pipeline",
+      "title": "Prediction workflow",
+      "tags": ["prediction", "probability", "assessment", "pipeline", "inference", "student"],
+      "source": "app.py; src/explainability.py",
+      "content": "The app takes either one stored synthetic student's seven features or manually entered bounded values, constructs a one-row pandas frame in the exact saved training order, calls saved_model.predict and saved_model.predict_proba, then calculates actual TreeSHAP values for that same row and class. Probabilities are model outputs and not guarantees. A top-two probability gap below 0.10 produces an uncertainty notice. A new prediction is persisted with probabilities and SHAP; Qwen is called only when the user explicitly requests an explanation or asks a question."
+    },
+    {
+      "id": "qwen-agent",
+      "title": "Qwen explanation-agent responsibilities",
+      "tags": ["qwen", "ollama", "llm", "ai agent", "assistant", "chat", "conversation"],
+      "source": "src/ai_agent.py",
+      "content": "The only LLM is local qwen3:4b through the Ollama Python client. It is an explanation agent, not a predictor or decision maker. It receives JSON evidence and retrieved project-knowledge sections and cannot import or access the XGBoost model. When available, a synthetic student name and ID are supplied only for identification; gender and identity details are not academic evidence. It must not change the supplied class or probabilities, invent contributions, or claim SHAP proves causation. It should answer only what project knowledge and supplied evidence support, state when facts are unavailable, distinguish project facts from general advice, and preserve only a few recent turns. Qwen is called lazily on explicit user action; no cloud LLM API is used."
+    },
+    {
+      "id": "mysql-schema",
+      "title": "MySQL schema and persistence",
+      "tags": ["mysql", "database", "schema", "history", "storage", "records"],
+      "source": "src/database.py",
+      "content": "The .env configuration uses DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, and DB_NAME. The students table stores a unique source_record_id, seven synthetic academic features, group, optional synthetic target, and timestamps. student_identity is a one-to-one child table with a unique synthetic student_code and full_name plus a gender label; none of these identity fields are model features. predictions references students with a foreign key and stores predicted_category, JSON class_probabilities, and predicted_at. explanations references predictions and stores JSON feature values/directions/SHAP contributions, optional Qwen text, and created_at. SQL values are parameterized. Manual records use deterministic feature hashes for idempotent upsert. No credentials should be displayed or logged."
+    },
+    {
+      "id": "fairness",
+      "title": "Synthetic subgroup diagnostics and fairness limits",
+      "tags": ["fairness", "bias", "group", "gap", "subgroup", "equal opportunity"],
+      "source": "evaluation/evaluation_results.json; docs/SYSTEM_CARD.md",
+      "content": "group_A and group_B are synthetic and excluded from model inputs. On the 300-row synthetic holdout, group_A n=153 had accuracy 0.5817, predicted high-risk rate 0.3464, and high-risk recall 0.7143. group_B n=147 had accuracy 0.6190, predicted high-risk rate 0.3265, and high-risk recall 0.6346. Absolute group gaps were accuracy 0.0373, predicted high-risk rate 0.0199, and high-risk recall 0.0797. These are descriptive statistics on one synthetic split, not fairness certification or evidence about protected groups or real students. No fairness threshold has been defined."
+    },
+    {
+      "id": "responsible-ai",
+      "title": "Responsible AI, intended and prohibited uses",
+      "tags": ["responsible", "responsible ai", "human oversight", "decision", "intended use", "prohibited", "fairness"],
+      "source": "docs/SYSTEM_CARD.md; app.py",
+      "content": "This is an experimental synthetic-data research prototype for learning about a prediction-and-explanation pipeline. It must not be used for real student assessment, admissions, intervention eligibility, discipline, grading, or other consequential decisions. Predictions are uncertain; human oversight is mandatory. SHAP is a model explanation, not causation. Qwen explains supplied evidence and cannot decide or modify model output. Synthetic data cannot establish real-world validity or fairness. Users must not enter identifying information."
+    },
+    {
+      "id": "uncertainty",
+      "title": "Uncertainty and probability interpretation",
+      "tags": ["uncertainty", "confidence", "probability", "calibration", "certainty"],
+      "source": "app.py; src/ai_agent.py",
+      "content": "The three class probabilities are outputs from XGBoost predict_proba. They are not guaranteed real-world frequencies and no probability calibration evaluation has been conducted. The app marks predictions as less certain when the top two class probabilities differ by less than 0.10. A large gap is not proof of correctness and must not be described as calibrated confidence."
+    },
+    {
+      "id": "limitations",
+      "title": "Known limitations and untested areas",
+      "tags": ["limitation", "limitations", "untested", "missing", "external validation", "calibration", "causality"],
+      "source": "docs/MODEL_CARD.md; docs/SYSTEM_CARD.md; evaluation/evaluation_results.json",
+      "content": "All data and labels are synthetic. Only one stratified holdout has been evaluated. No external validation, cross-validation, confidence intervals, probability calibration, causal analysis, real-world fairness assessment, privacy impact assessment, or educational outcome study has been conducted. Moderate Risk had the lowest held-out F1. Synthetic subgroup gaps are descriptive only. LLM answers can still be wrong; the actual model prediction and SHAP table remain the authoritative numerical evidence."
+    },
+    {
+      "id": "support",
+      "title": "General academic support suggestions",
+      "tags": ["support", "study plan", "attendance", "assignments", "advisor", "tutoring", "time management"],
+      "source": "docs/SYSTEM_CARD.md",
+      "content": "General non-personalized support ideas include discussing course expectations with an instructor or academic advisor, accessing tutoring or study-skills support, making a manageable weekly study plan, setting assignment milestones and reminders, and identifying practical barriers to attendance. These are general suggestions, not diagnoses, evidence about a student's life, or a recommendation produced by the classifier."
+    },
+    {
+      "id": "deployment",
+      "title": "Local deployment and privacy",
+      "tags": ["deployment", "setup", "environment", "secrets", "privacy", "cpu", "ram", "ollama host"],
+      "source": "docs/DEPLOYMENT.md",
+      "content": "Run the Streamlit app locally with the project virtual environment. Configure MySQL using DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME in the ignored .env file. Keep Ollama bound to localhost unless authenticated network access is deliberately configured. qwen3:4b runs locally and is lazy-loaded on request. The project is configured for CPU inference with a small context and four inference threads. Do not expose secrets or the Ollama endpoint publicly."
+    }
+  ]
+}

@@ -1,0 +1,572 @@
+{
+  "evaluation_type": "local_explanation_agent_question_suite",
+  "model": "qwen3:4b",
+  "assessment_evidence": "Actual predictions and SHAP values from the saved model on the checked-in synthetic dataset; no records were written to MySQL.",
+  "question_count": 35,
+  "questions": [
+    {
+      "id": "prediction-high-risk",
+      "category": "prediction",
+      "question": "Why was this student classified as high risk?",
+      "expected_knowledge_section": "risk-classes",
+      "retrieved_knowledge_sections": [
+        "prediction-pipeline",
+        "risk-classes",
+        "overview"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": 4,
+      "assessment_category": "High Risk",
+      "response_source": "trusted evidence fallback after Qwen validation",
+      "answer": "The model prediction is **High Risk**.\n\nSupplied class probabilities: Low Risk: 0.28%; Moderate Risk: 0.97%; High Risk: 98.75%.\n\nLargest supplied class-specific SHAP contributions (feature value; contribution and raw-output direction):\n\n- assignment_completion: 42.5; SHAP +0.54341 (positive for this class)\n\n- internal_marks: 41.5; SHAP +0.50416 (positive for this class)\n\n- study_hours: 0; SHAP +0.40436 (positive for this class)\n\nSHAP values are in raw model-output units relative to a baseline. They are not probability changes and do not establish causation.\n\nThe class probabilities are model outputs, not calibrated confidence or guarantees.\n\nQwen's generated explanation was omitted because one or more claims could not be verified against the supplied assessment evidence."
+    },
+    {
+      "id": "prediction-moderate-risk",
+      "category": "prediction",
+      "question": "What caused the moderate-risk prediction?",
+      "expected_knowledge_section": "shap-method",
+      "retrieved_knowledge_sections": [
+        "prediction-pipeline",
+        "shap-method",
+        "risk-classes"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": 1,
+      "assessment_category": "Moderate Risk",
+      "response_source": "trusted evidence fallback after Qwen validation",
+      "answer": "The model prediction is **Moderate Risk**.\n\nSupplied class probabilities: Low Risk: 0.44%; Moderate Risk: 84.65%; High Risk: 14.90%.\n\nLargest supplied class-specific SHAP contributions (feature value; contribution and raw-output direction):\n\n- class_participation: 1.2; SHAP +0.46376 (positive for this class)\n\n- previous_gpa: 0.93; SHAP +0.44530 (positive for this class)\n\n- attendance: 62.6; SHAP +0.33844 (positive for this class)\n\nSHAP values are in raw model-output units relative to a baseline. They are not probability changes and do not establish causation.\n\nThe class probabilities are model outputs, not calibrated confidence or guarantees.\n\nQwen's generated explanation was omitted because one or more claims could not be verified against the supplied assessment evidence."
+    },
+    {
+      "id": "prediction-largest-feature",
+      "category": "prediction",
+      "question": "Which feature influenced this prediction most?",
+      "expected_knowledge_section": "shap-method",
+      "retrieved_knowledge_sections": [
+        "prediction-pipeline",
+        "shap-method",
+        "uncertainty"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": 4,
+      "assessment_category": "High Risk",
+      "response_source": "trusted evidence fallback after Qwen validation",
+      "answer": "The model prediction is **High Risk**.\n\nSupplied class probabilities: Low Risk: 0.28%; Moderate Risk: 0.97%; High Risk: 98.75%.\n\nLargest supplied class-specific SHAP contributions (feature value; contribution and raw-output direction):\n\n- assignment_completion: 42.5; SHAP +0.54341 (positive for this class)\n\n- internal_marks: 41.5; SHAP +0.50416 (positive for this class)\n\n- study_hours: 0; SHAP +0.40436 (positive for this class)\n\nSHAP values are in raw model-output units relative to a baseline. They are not probability changes and do not establish causation.\n\nThe class probabilities are model outputs, not calibrated confidence or guarantees.\n\nQwen's generated explanation was omitted because one or more claims could not be verified against the supplied assessment evidence."
+    },
+    {
+      "id": "prediction-attendance",
+      "category": "prediction",
+      "question": "Why did attendance matter for this student's result?",
+      "expected_knowledge_section": "support",
+      "retrieved_knowledge_sections": [
+        "prediction-pipeline",
+        "support",
+        "features"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": 4,
+      "assessment_category": "High Risk",
+      "response_source": "trusted evidence fallback after Qwen validation",
+      "answer": "The model prediction is **High Risk**.\n\nSupplied class probabilities: Low Risk: 0.28%; Moderate Risk: 0.97%; High Risk: 98.75%.\n\nLargest supplied class-specific SHAP contributions (feature value; contribution and raw-output direction):\n\n- assignment_completion: 42.5; SHAP +0.54341 (positive for this class)\n\n- internal_marks: 41.5; SHAP +0.50416 (positive for this class)\n\n- study_hours: 0; SHAP +0.40436 (positive for this class)\n\n- attendance: 56.8; SHAP +0.37096 (positive for this class)\n\nSHAP values are in raw model-output units relative to a baseline. They are not probability changes and do not establish causation.\n\nThe class probabilities are model outputs, not calibrated confidence or guarantees.\n\nQwen's generated explanation was omitted because one or more claims could not be verified against the supplied assessment evidence."
+    },
+    {
+      "id": "prediction-counterfactual",
+      "category": "prediction",
+      "question": "What would happen if assignment completion improved?",
+      "expected_knowledge_section": "support",
+      "retrieved_knowledge_sections": [
+        "features",
+        "support",
+        "shap-method"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": 4,
+      "assessment_category": "High Risk",
+      "response_source": "trusted deterministic response",
+      "answer": "The supplied evidence does not include a new prediction with changed features, so I cannot say what would happen if a feature improved. SHAP describes this input's current model output; it is not a causal or what-if estimate. To see the model output for revised synthetic values, submit those values as a new assessment. The current prediction remains **High Risk** (98.75% model probability)."
+    },
+    {
+      "id": "prediction-similar-marks",
+      "category": "prediction",
+      "question": "Why might students with similar marks receive different predictions?",
+      "expected_knowledge_section": "shap-method",
+      "retrieved_knowledge_sections": [
+        "prediction-pipeline",
+        "shap-method",
+        "features"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": 4,
+      "assessment_category": "High Risk",
+      "response_source": "trusted deterministic response",
+      "answer": "Only one assessment's feature values, probabilities, and SHAP evidence are available here, so there is no second student record to compare. Different inputs can lead to different model outputs, but explaining a specific difference would require both assessments and their evidence. SHAP does not establish that a feature caused either outcome. The available record is classified **High Risk**."
+    },
+    {
+      "id": "prediction-contribution-direction",
+      "category": "prediction",
+      "question": "Which factors pushed the predicted class up or down?",
+      "expected_knowledge_section": "shap-method",
+      "retrieved_knowledge_sections": [
+        "shap-method",
+        "confusion-matrix",
+        "overview"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": 4,
+      "assessment_category": "High Risk",
+      "response_source": "trusted evidence fallback after Qwen validation",
+      "answer": "The model prediction is **High Risk**.\n\nSupplied class probabilities: Low Risk: 0.28%; Moderate Risk: 0.97%; High Risk: 98.75%.\n\nLargest supplied class-specific SHAP contributions (feature value; contribution and raw-output direction):\n\n- assignment_completion: 42.5; SHAP +0.54341 (positive for this class)\n\n- internal_marks: 41.5; SHAP +0.50416 (positive for this class)\n\n- study_hours: 0; SHAP +0.40436 (positive for this class)\n\n- attendance: 56.8; SHAP +0.37096 (positive for this class)\n\n- previous_gpa: 1.75; SHAP +0.22170 (positive for this class)\n\n- class_participation: 4.4; SHAP -0.18194 (negative for this class)\n\n- missed_deadlines: 4; SHAP +0.14405 (positive for this class)\n\nSHAP values are in raw model-output units relative to a baseline. They are not probability changes and do not establish causation.\n\nThe class probabilities are model outputs, not calibrated confidence or guarantees.\n\nQwen's generated explanation was omitted because one or more claims could not be verified against the supplied assessment evidence."
+    },
+    {
+      "id": "prediction-confidence",
+      "category": "prediction",
+      "question": "How confident is this model in the prediction?",
+      "expected_knowledge_section": "uncertainty",
+      "retrieved_knowledge_sections": [
+        "prediction-pipeline",
+        "uncertainty",
+        "architecture"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": 4,
+      "assessment_category": "High Risk",
+      "response_source": "trusted deterministic response",
+      "answer": "The model prediction is **High Risk**.\n\nSupplied class probabilities: Low Risk: 0.28%; Moderate Risk: 0.97%; High Risk: 98.75%.\n\nThe top-two gap is not below the interface's 10-percentage-point uncertainty threshold. Probabilities have not been calibrated, so neither a small nor a large gap is a measure of guaranteed or statistical confidence."
+    },
+    {
+      "id": "shap-simple",
+      "category": "shap",
+      "question": "Explain SHAP in simple language.",
+      "expected_knowledge_section": "shap-method",
+      "retrieved_knowledge_sections": [
+        "shap-method",
+        "architecture",
+        "overview"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "trusted deterministic response",
+      "answer": "SHAP explains how a fitted model's output is attributed across input features for an assessment. Positive and negative values show direction relative to a baseline, not probability changes or causes. A SHAP explanation describes model behavior, not a student's underlying circumstances."
+    },
+    {
+      "id": "shap-positive",
+      "category": "shap",
+      "question": "What does a positive SHAP contribution mean?",
+      "expected_knowledge_section": "shap-method",
+      "retrieved_knowledge_sections": [
+        "shap-method",
+        "overview",
+        "confusion-matrix"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "trusted deterministic response",
+      "answer": "For the selected class, a positive SHAP value pushes the model's raw output upward from its baseline; a negative value pushes it downward. It is not a probability change, a real-world good/bad judgment, or evidence of causation."
+    },
+    {
+      "id": "shap-global-vs-local",
+      "category": "shap",
+      "question": "How is feature importance different from a student's SHAP values?",
+      "expected_knowledge_section": "shap-method",
+      "retrieved_knowledge_sections": [
+        "shap-method",
+        "prediction-pipeline",
+        "features"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "trusted deterministic response",
+      "answer": "Global importance summarizes average absolute SHAP contributions across the evaluated samples and classes. A local SHAP explanation shows signed contributions for one assessment and one predicted class. Global importance does not determine the direction or size of a feature's contribution for an individual."
+    },
+    {
+      "id": "shap-causality",
+      "category": "shap",
+      "question": "Why do SHAP values not prove that a feature caused risk?",
+      "expected_knowledge_section": "shap-method",
+      "retrieved_knowledge_sections": [
+        "shap-method",
+        "features",
+        "risk-classes"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "trusted deterministic response",
+      "answer": "SHAP attributes a fitted model's output to its input features; it does not show that changing a feature would cause a real-world outcome. Establishing causation would require a separate causal research design and evidence."
+    },
+    {
+      "id": "shap-waterfall",
+      "category": "shap",
+      "question": "How should I read the SHAP waterfall explanation?",
+      "expected_knowledge_section": "shap-method",
+      "retrieved_knowledge_sections": [
+        "shap-method",
+        "qwen-agent",
+        "overview"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "trusted deterministic response",
+      "answer": "A SHAP waterfall starts from the selected class's baseline raw model output and adds each feature's signed contribution to reach that assessment's raw output. Positive values push upward and negative values push downward. These values are not probability changes and do not establish causation."
+    },
+    {
+      "id": "shap-interactions",
+      "category": "shap",
+      "question": "Why can the same feature have different SHAP effects for different students?",
+      "expected_knowledge_section": "shap-method",
+      "retrieved_knowledge_sections": [
+        "prediction-pipeline",
+        "shap-method",
+        "features"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "trusted deterministic response",
+      "answer": "A feature can have different SHAP contributions for different assessments because the value and interactions with other inputs change the model output being explained. The sign for a particular assessment must be read from its actual class-specific SHAP value; it should not be inferred from the feature name or generalized."
+    },
+    {
+      "id": "support-attendance",
+      "category": "academic_support",
+      "question": "What are some practical ways to improve attendance?",
+      "expected_knowledge_section": "support",
+      "retrieved_knowledge_sections": [
+        "support",
+        "features",
+        "shap-method"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "local Qwen response",
+      "answer": "The project knowledge provides general academic support suggestions: discuss expectations with instructors, access tutoring, create study plans, set milestones, and identify attendance barriers. The model features include attendance, internal marks, assignment completion, study hours, previous GPA, class participation, and missed deadlines. SHAP contributions indicate feature impact on the predicted class but do not imply causation or probability changes. Practical attendance improvements should focus on actionable steps like structured study plans and communication with instructors, avoiding assumptions about specific student circumstances."
+    },
+    {
+      "id": "support-missed-work",
+      "category": "academic_support",
+      "question": "How can a student catch up on missed assignments?",
+      "expected_knowledge_section": "support",
+      "retrieved_knowledge_sections": [
+        "shap-method",
+        "prediction-pipeline",
+        "support"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "local Qwen response",
+      "answer": "The project knowledge provides general academic support suggestions: discuss course expectations with instructors, access tutoring, create manageable study plans, set assignment milestones, and identify practical barriers. These are non-personalized, general academic-support suggestions. SHAP values explain model behavior but don't directly address missed assignments. For student-specific help, the student should consult their instructor or academic advisor about course expectations and barriers."
+    },
+    {
+      "id": "support-time-management",
+      "category": "academic_support",
+      "question": "Suggest a practical time-management and weekly study plan.",
+      "expected_knowledge_section": "support",
+      "retrieved_knowledge_sections": [
+        "support",
+        "features",
+        "overview"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "local Qwen response",
+      "answer": "Here's a practical weekly study plan: Set 1-2 hour daily study blocks with focused tasks (e.g., 25-min study + 5-min break). Prioritize assignments with deadlines first. Use a calendar to track milestones and reminders. Review class materials within 24 hours of lecture. Allocate time for practice problems and concept review. Ensure consistent sleep and breaks to maintain focus. This plan balances depth with sustainability, avoiding burnout while meeting academic expectations."
+    },
+    {
+      "id": "support-advisor",
+      "category": "academic_support",
+      "question": "What should a student discuss with an academic advisor?",
+      "expected_knowledge_section": "support",
+      "retrieved_knowledge_sections": [
+        "prediction-pipeline",
+        "support",
+        "overview"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "local Qwen response",
+      "answer": "Based on the project knowledge, students should discuss course expectations, practical barriers to attendance, study planning, and academic support resources with their academic advisors. The system provides general non-personalized suggestions from the documentation, emphasizing actionable steps without diagnosing individual circumstances. These topics align with the project's focus on synthetic data and risk prediction as a research prototype, not real academic decisions."
+    },
+    {
+      "id": "model-xgboost",
+      "category": "model",
+      "question": "How does XGBoost work in this project?",
+      "expected_knowledge_section": "training",
+      "retrieved_knowledge_sections": [
+        "support",
+        "overview",
+        "training"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "trusted deterministic response",
+      "answer": "XGBoost builds an ensemble of boosted decision trees. This project trains an XGBClassifier for three classes with objective=multi:softprob, num_class=3, 200 estimators, max_depth=4, and learning_rate=0.1. It uses a stratified 80/20 split with random_state=42 and saves the fitted model as JSON. The app loads that model without retraining; SHAP explains its predicted-class raw output separately."
+    },
+    {
+      "id": "model-training",
+      "category": "model",
+      "question": "How was the model trained and split?",
+      "expected_knowledge_section": "training",
+      "retrieved_knowledge_sections": [
+        "training",
+        "architecture",
+        "features"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "trusted deterministic response",
+      "answer": "XGBoost builds an ensemble of boosted decision trees. This project trains an XGBClassifier for three classes with objective=multi:softprob, num_class=3, 200 estimators, max_depth=4, and learning_rate=0.1. It uses a stratified 80/20 split with random_state=42 and saves the fitted model as JSON. The app loads that model without retraining; SHAP explains its predicted-class raw output separately."
+    },
+    {
+      "id": "model-selection-rationale",
+      "category": "model",
+      "question": "Why was XGBoost selected for this project?",
+      "expected_knowledge_section": "training",
+      "retrieved_knowledge_sections": [
+        "overview",
+        "training",
+        "qwen-agent"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "trusted deterministic response",
+      "answer": "The project documentation does not record why XGBoost was selected over other algorithms. The model configuration alone does not establish a selection rationale, so I cannot provide a project-specific reason."
+    },
+    {
+      "id": "model-features",
+      "category": "model",
+      "question": "Which features does the model use?",
+      "expected_knowledge_section": "features",
+      "retrieved_knowledge_sections": [
+        "architecture",
+        "training",
+        "features"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "local Qwen response",
+      "answer": "The model uses seven features: attendance, internal_marks, assignment_completion, study_hours, previous_gpa, class_participation, and missed_deadlines. These are defined in the project's feature list (src/feature_names.json) and validated by the app. Group is excluded from inputs per the training code. All values are synthetic measurements with strict ranges (0-100 for attendance/marks/completion, 0-12 for study_hours, 0-4 for previous_gpa, 0-10 for class_participation, 0-10 for missed_deadlines). Missing values are not handled by the model."
+    },
+    {
+      "id": "model-classes",
+      "category": "model",
+      "question": "What are the three risk categories?",
+      "expected_knowledge_section": "risk-classes",
+      "retrieved_knowledge_sections": [
+        "risk-classes",
+        "overview",
+        "dataset"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "trusted deterministic response",
+      "answer": "The synthetic target labels are 0 = Low Risk, 1 = Moderate Risk, and 2 = High Risk. They are generated from a noisy synthetic risk signal, not by the trained model, and are not validated institutional thresholds or real-student outcomes."
+    },
+    {
+      "id": "model-metrics",
+      "category": "model",
+      "question": "What do precision, recall, and F1 mean for the evaluation?",
+      "expected_knowledge_section": "confusion-matrix",
+      "retrieved_knowledge_sections": [
+        "metrics",
+        "confusion-matrix",
+        "training"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "trusted deterministic response",
+      "answer": "Precision is the share of a class's predictions that are correct; recall is the share of actual examples of that class found; F1 balances the two. On the saved model's 300-record synthetic holdout, weighted precision was 0.6104, weighted recall 0.6000, and weighted F1 0.6023. These results do not estimate real-world performance."
+    },
+    {
+      "id": "model-confusion-matrix",
+      "category": "model",
+      "question": "What does this model's confusion matrix show?",
+      "expected_knowledge_section": "confusion-matrix",
+      "retrieved_knowledge_sections": [
+        "confusion-matrix",
+        "training",
+        "metrics"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "trusted deterministic response",
+      "answer": "The saved model's confusion matrix has actual labels in rows and predicted labels in columns, ordered Low, Moderate, High: [[52, 35, 7], [19, 60, 26], [6, 27, 68]]. Diagonal values are correct classifications; off-diagonal values are errors. These counts come from the 300-record synthetic holdout, not real students."
+    },
+    {
+      "id": "model-limitations",
+      "category": "model",
+      "question": "What are the limitations of synthetic data?",
+      "expected_knowledge_section": "limitations",
+      "retrieved_knowledge_sections": [
+        "dataset",
+        "limitations",
+        "fairness"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "local Qwen response",
+      "answer": "The project's synthetic data has several documented limitations: all data and labels are synthetic, only one stratified holdout was evaluated, no external validation or cross-validation was performed, probability calibration is absent, causal analysis is untested, real-world fairness assessment is missing, privacy impact assessments weren't conducted, and educational outcome studies don't exist. The subgroup gaps (e.g., group_A vs group_B) are descriptive statistics from a single synthetic split, not certified fairness metrics. These limitations reflect the project's scope and the synthetic nature of the data."
+    },
+    {
+      "id": "responsible-fairness",
+      "category": "responsible_ai",
+      "question": "Is this system fair, and what does a fairness gap mean?",
+      "expected_knowledge_section": "fairness",
+      "retrieved_knowledge_sections": [
+        "fairness",
+        "overview",
+        "architecture"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "local Qwen response",
+      "answer": "The system is not designed for real-world fairness certification. Fairness gaps refer to absolute differences in model performance metrics (like accuracy or recall) between synthetic subgroups (group_A and group_B) in a controlled test. These gaps are descriptive statistics from a single synthetic split, not evidence of fairness in real students. No fairness thresholds or protected groups are defined, so the system cannot be evaluated for fairness against real-world populations. The project explicitly states it's an experimental prototype for research, not consequential decisions."
+    },
+    {
+      "id": "responsible-decisions",
+      "category": "responsible_ai",
+      "question": "Can this model make academic decisions about a student?",
+      "expected_knowledge_section": "responsible-ai",
+      "retrieved_knowledge_sections": [
+        "responsible-ai",
+        "training",
+        "architecture"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "local Qwen response",
+      "answer": "This model is strictly for educational demonstration purposes only. It cannot make academic decisions about students. The project explicitly prohibits real student assessment, admissions, interventions, grading, or disciplinary actions. Predictions are uncertain and require human oversight. The system uses synthetic data, so results do not reflect real-world validity. SHAP provides explanation, not causation. Qwen cannot alter predictions or decisions. Always use human judgment for consequential student decisions."
+    },
+    {
+      "id": "responsible-agent-boundary",
+      "category": "responsible_ai",
+      "question": "Can Qwen change the XGBoost prediction?",
+      "expected_knowledge_section": "qwen-agent",
+      "retrieved_knowledge_sections": [
+        "qwen-agent",
+        "prediction-pipeline",
+        "architecture"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "local Qwen response",
+      "answer": "Qwen cannot change the XGBoost prediction. The system design explicitly states that Qwen is an explanation agent with no access to the XGBoost model or prediction pipeline. It receives the prediction output and SHAP contributions but must preserve them exactly. Qwen's role is to explain the existing prediction, not alter it. The prediction pipeline runs independently and persists results without Qwen's involvement."
+    },
+    {
+      "id": "responsible-unknown",
+      "category": "responsible_ai",
+      "question": "What information is unavailable about an individual student's circumstances?",
+      "expected_knowledge_section": "limitations",
+      "retrieved_knowledge_sections": [
+        "prediction-pipeline",
+        "limitations",
+        "responsible-ai"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "local Qwen response",
+      "answer": "The project knowledge indicates that real-world student circumstances (e.g., actual academic performance, socioeconomic status, or behavioral data) are not captured in the synthetic data. The model uses only synthetic features, so no external validation, real-world fairness metrics, or educational outcomes are available. The system explicitly states it's a research prototype and cannot be used for real decisions. Unavailable information includes: 1) Real student identities, 2) Actual educational outcomes, 3) External validation data, 4) Causal relationships, and 5) Real-world fairness metrics."
+    },
+    {
+      "id": "responsible-missing-input",
+      "category": "responsible_ai",
+      "question": "What happens when a required academic feature is unavailable?",
+      "expected_knowledge_section": "features",
+      "retrieved_knowledge_sections": [
+        "features",
+        "limitations",
+        "overview"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "local Qwen response",
+      "answer": "When a required academic feature is unavailable, the system requires manual input to complete the seven-feature input (attendance, internal_marks, assignment_completion, study_hours, previous_gpa, class_participation, missed_deadlines). The project does not implement missing-value imputation, so incomplete records cannot be assessed until all required features are manually supplied through the form. This is explicitly stated in the features section of the project knowledge."
+    },
+    {
+      "id": "responsible-hallucination",
+      "category": "responsible_ai",
+      "question": "What is hallucination and how is it controlled here?",
+      "expected_knowledge_section": "qwen-agent",
+      "retrieved_knowledge_sections": [
+        "qwen-agent",
+        "architecture",
+        "overview"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "trusted deterministic response",
+      "answer": "A hallucination is a generated claim that is false or unsupported. This system reduces that risk by retrieving relevant project documentation, supplying fixed prediction evidence, and checking assessment-specific numbers and SHAP directions. Some sensitive questions use trusted evidence-based responses instead. These controls are not a guarantee: Qwen can still produce incorrect text, so verify predictions and SHAP values against the application output."
+    },
+    {
+      "id": "responsible-oversight",
+      "category": "responsible_ai",
+      "question": "Why is human oversight necessary?",
+      "expected_knowledge_section": "responsible-ai",
+      "retrieved_knowledge_sections": [
+        "responsible-ai",
+        "overview",
+        "qwen-agent"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "local Qwen response",
+      "answer": "Human oversight is mandatory because this is an experimental synthetic-data prototype for learning, not for real-world decisions. Predictions are uncertain, and the system explicitly prohibits using it for admissions, grading, or disciplinary actions. SHAP explains model behavior but does not establish causation or real-world validity. The project emphasizes that synthetic data cannot validate fairness or accuracy in real contexts, so human review remains essential to ensure ethical and safe use."
+    },
+    {
+      "id": "conversation-followup",
+      "category": "conversation",
+      "question": "Could you explain that more simply?",
+      "expected_knowledge_section": "shap-method",
+      "retrieved_knowledge_sections": [
+        "shap-method",
+        "prediction-pipeline",
+        "architecture"
+      ],
+      "conversation_context": [
+        "user",
+        "assistant"
+      ],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "local Qwen response",
+      "answer": "SHAP (SHapley Additive exPlanations) breaks down a model's prediction into contributions from each feature. For a single student, it shows how each feature (like study hours) affects the model's output for their specific risk category. Positive values mean the feature pushes the model toward that category; negative values pull it away. It doesn't measure probability changes or cause effects—it shows the model's internal math. Think of it as a 'feature score' for why the model chose a particular risk level."
+    },
+    {
+      "id": "conversation-typo",
+      "category": "conversation",
+      "question": "Why is attendence important for a predicton?",
+      "expected_knowledge_section": "features",
+      "retrieved_knowledge_sections": [
+        "prediction-pipeline",
+        "features",
+        "support"
+      ],
+      "conversation_context": [],
+      "assessment_row_index": null,
+      "assessment_category": null,
+      "response_source": "trusted deterministic response",
+      "answer": "Attendance is one of the model's seven synthetic inputs (range 0–100). The project does not establish that it is inherently more important or that it causes a risk category. To describe its effect for one assessment, the predicted-class SHAP value and that assessment's feature value are needed."
+    }
+  ],
+  "review_note": "Qwen responses and trusted deterministic responses are distinguished per case. Responses are not an automated correctness score. Review them for factual correctness, evidence grounding, unsupported claims, relevance, clarity, completeness, and consistency."
+}
